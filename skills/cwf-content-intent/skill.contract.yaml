@@ -1,6 +1,6 @@
 name: cwf-content-intent
 display_name: 文章策略检查单（写前诊断 · 写后核对 · 6项Checklist）
-version: 1.0.0
+version: 1.0.1
 release_status: frozen
 scope: project-only
 kind: atomic
