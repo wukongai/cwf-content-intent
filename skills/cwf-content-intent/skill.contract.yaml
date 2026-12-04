@@ -1,0 +1,65 @@
+name: cwf-content-intent
+display_name: 文章策略检查单（写前诊断 · 写后核对 · 6项Checklist）
+version: 1.0.0
+release_status: frozen
+scope: project-only
+kind: atomic
+inputs:
+  required: [one_topic_idea_result_or_material]
+  optional: [existing_account_context, column_assignment, audience_and_theme, current_intent, material_inventory, draft_article_for_post_check]
+outputs:
+  - six_item_plain_language_strategy_checklist
+  - deterministic_gate_decision_and_fingerprint
+  - tuning_or_blocking_actions
+  - frozen_checklist_handoff_for_writing_and_review
+checklist_items:
+  required: [account_value, core_thesis_evidence, audience_stance, user_cognition, user_emotion]
+  optional_na: [user_action]
+item_statuses: [pass, warn, fail, na]
+gate_decisions: [GO, TUNE, HOLD]
+scripts:
+  checklist_validator: scripts/score_strategy_card.py
+decoupled_downstream:
+  column_layer: cwf-column-workflow
+  template_layer: independent_article_templates
+  style_layer: cwf-personal-writing-style
+stops: [checklist_complete, gate_hold_blocks_drafting, essential_context_missing, unreadable_required_material, validation_failed, adjacent_full_production_request, explicit_user_stop]
+failure_recovery: [state_unread_scope, limited_judgment, one_critical_question, preserve_confirmed_positioning, return_fix_actions_on_tune_or_hold]
+forbidden:
+  - embedding_template_selection_inside_strategy_checklist
+  - bypassing_validator_or_ignoring_fail_items
+  - na_on_required_checklist_items
+  - na_without_reason
+  - fabricated_results_or_metrics
+  - predicting_traffic_or_virality_from_checklist
+  - forced_training_camp
+  - silent_account_repositioning
+  - rewriting_frozen_checklist_after_drafting_to_fake_alignment
+  - automatic_topic_promotion
+  - media_generation
+  - publishing
+  - bulk_scraping
+delegates:
+  account_positioning: cwf-account-commercial-diagnosis
+  writing_if_requested: cwf-personal-writing-style
+  topic_and_script: human_readable_handoff_until_adapter_verified
+  writing_analysis_consumer: Content-factory:skills/一键发文/references/audience-opening.md
+state:
+  judgment: [draft, limited, ready_for_user_review]
+  gate: [GO, TUNE, HOLD]
+  material: [provided_unverified, observed_with_scope, planned, unavailable]
+  effect: [not_measured]
+side_effects: []
+approvals: []
+behavior_policy:
+  interaction: single_turn
+  uses_tools: true
+  has_side_effects: false
+  tool_scope: authorized_material_read_only
+verification:
+  deterministic_tests: tests/test_score_strategy_card.py
+  candidate_text: required_boundary_cases
+  structural: content_gate_and_creation_review
+  host_trials: actual_answers_with_case_inputs_and_outputs
+  utility_claim: false
+  limits: strategy_readiness_and_post_check_only_no_media_or_operating_effect_claim
