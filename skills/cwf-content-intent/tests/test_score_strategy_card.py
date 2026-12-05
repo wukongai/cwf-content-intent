@@ -177,6 +177,25 @@ class TestArticleStrategyChecklist(unittest.TestCase):
         self.assertEqual(data2["gate"], "GO")
         self.assertEqual(data2["counts"]["pass"], 6)
 
+    def test_core_thesis_terminology_and_stance_rules_do_not_drift(self) -> None:
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        guide_text = (SKILL_ROOT / "references" / "decision-guide.md").read_text(encoding="utf-8")
+        handoff_text = (SKILL_ROOT / "references" / "handoff.md").read_text(encoding="utf-8")
+        self.assertNotIn("核心判断", skill_text)
+        self.assertNotIn("核心判断", guide_text)
+        self.assertIn("具体核心观点（立论）", skill_text)
+        self.assertIn("先抛结论，再讲来由", guide_text)
+        self.assertIn("反义词测试", guide_text)
+        self.assertIn("单主线只讲这一件事", skill_text)
+        self.assertIn("唯一主动作", skill_text)
+        self.assertIn("1+1", skill_text)
+        self.assertIn("塞入 2 个及以上并列大观点", guide_text)
+        self.assertIn("内部沟通交流", guide_text)
+        self.assertIn("开篇直抛观点", guide_text)
+        self.assertIn("同时堆叠 2 个及以上有门槛动作", guide_text)
+        self.assertIn("1+1", handoff_text)
+        self.assertIn("开头是否直接抛观点", handoff_text)
+
 
 if __name__ == "__main__":
     unittest.main()
